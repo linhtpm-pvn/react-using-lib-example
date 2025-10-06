@@ -5,7 +5,13 @@ import { Label } from '@pvn/formkit';
 import { Select } from '@pvn/formkit';
 import { Textarea } from '@pvn/formkit';
 
-const App: React.FC = () => {
+import Page1 from './modules/page1/components/Page1';
+import Page2 from './modules/page2/components/Page2';
+import Page3 from './modules/page3/components/Page3';
+
+type Page = 'showcase' | 'page1' | 'page2' | 'page3';
+
+const Showcase: React.FC = () => {
     const [formData, setFormData] = useState({
         name: 'Jane Doe',
         email: 'jane.doe@example.com',
@@ -35,13 +41,11 @@ const App: React.FC = () => {
     };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex items-center justify-center p-4 font-sans">
-      <div className="w-full max-w-2xl mx-auto">
-        <header className="text-center mb-10">
+    <>
+       <header className="text-center mb-10">
             <h1 className="text-4xl font-bold text-gray-800 dark:text-white tracking-tight">FormKit UI Showcase</h1>
             <p className="text-lg text-gray-600 dark:text-gray-400 mt-2">A demonstration of a beautiful and reusable form component library.</p>
         </header>
-
         <main className="bg-white dark:bg-gray-800/50 rounded-lg shadow-2xl p-8 backdrop-blur-sm border border-gray-200 dark:border-gray-700">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -106,6 +110,47 @@ const App: React.FC = () => {
             </div>
           </form>
         </main>
+    </>
+  );
+}
+
+
+const App: React.FC = () => {
+    const [page, setPage] = useState<Page>('showcase');
+
+    const renderPage = () => {
+        switch (page) {
+            case 'page1':
+                return <Page1 />;
+            case 'page2':
+                return <Page2 />;
+            case 'page3':
+                return <Page3 />;
+            case 'showcase':
+            default:
+                return <Showcase />;
+        }
+    }
+
+    const NavButton: React.FC<{ pageName: Page; children: React.ReactNode }> = ({ pageName, children }) => (
+        <Button
+            variant={page === pageName ? 'primary' : 'ghost'}
+            onClick={() => setPage(pageName)}
+        >
+            {children}
+        </Button>
+    );
+
+  return (
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex flex-col items-center p-4 font-sans">
+      <div className="w-full max-w-2xl mx-auto">
+        <nav className="mb-8 p-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-md border border-gray-200 dark:border-gray-700 flex items-center justify-center gap-2">
+            <NavButton pageName="showcase">Showcase</NavButton>
+            <NavButton pageName="page1">Login Form</NavButton>
+            <NavButton pageName="page2">Contact Form</NavButton>
+            <NavButton pageName="page3">Settings Form</NavButton>
+        </nav>
+        {renderPage()}
       </div>
     </div>
   );
